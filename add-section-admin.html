@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add a New Section</title>
+<link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Karla',Arial,sans-serif}
+:root{--acc:#F5B82E;--acct:#12305e;--accsoft:#FDF6E4}
+body{background:transparent;padding:8px 6px 20px}
+body.standalone{background:#e3f5fc;padding:18px 16px 40px}
+.wrap{max-width:974px;margin:0 auto}
+.top{display:none;margin:0 0 16px;padding:0 0 14px;border-bottom:3px solid var(--acc)}
+body.standalone .top{display:block}
+.top .kicker{font-size:12px;font-weight:800;letter-spacing:3px;color:#194178}
+.top h1{font-size:30px;font-weight:800;color:#12305e;line-height:1.15;margin-top:4px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 16px;align-items:center}
+.chip{background:#fff;border:1.5px solid #b9d2e8;color:#194178;font-size:13px;font-weight:700;letter-spacing:1px;padding:7px 15px;border-radius:999px}
+a.full{margin-left:auto;font-size:12.5px;font-weight:800;letter-spacing:1px;color:#194178;text-decoration:none;border:1.5px solid #b9d2e8;background:#fff;border-radius:999px;padding:6px 13px}
+a.full:hover{background:#eaf4fc}
+body.standalone a.full{display:none}
+.layout{display:grid;grid-template-columns:238px minmax(0,1fr);gap:22px;align-items:start}
+nav.rail{display:flex;flex-direction:column;gap:4px;position:sticky;top:10px}
+.rail button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:8px 11px;border-radius:10px;color:#12305e;font-size:14.5px;font-weight:700;line-height:1.25}
+.rail button span.t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rail button:hover{background:#eaf4fc}
+.rail button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.rail button[aria-current="step"]{background:var(--acc);color:var(--acct)}
+.rail .n{flex:0 0 28px;height:28px;border-radius:50%;background:#eaf4fc;color:#194178;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+.rail button[aria-current="step"] .n{background:#fff;color:#194178}
+.rail .sep{height:1px;background:#dce6ef;margin:5px 8px}
+.rail .grp{font-size:11px;font-weight:800;letter-spacing:2.5px;color:#8296ab;padding:8px 11px 2px}
+.rail .done .n{background:#dff1e4;color:#2f7d4a}
+main{min-width:0}
+section.step{display:none;background:#fff;border:1.5px solid #dce6ef;border-radius:14px;padding:22px 24px 18px;box-shadow:0 1px 2px rgba(16,42,84,.06)}
+section.step.on{display:block;border-color:var(--acc)}
+.eyebrow{font-size:12.5px;font-weight:800;letter-spacing:3px;color:#194178}
+section h2{font-size:23px;font-weight:800;color:#12305e;line-height:1.2;margin:4px 0 6px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.lead{font-size:15px;color:#51637a;line-height:1.5;margin:0 0 16px;max-width:70ch}
+.lead b,.steps b,.gk b,.ans b,.bul b,.box b,.ct b,.who b,.txt b{color:#12305e}
+ol.steps{list-style:none;display:flex;flex-direction:column;gap:11px;margin:0 0 6px}
+ol.steps li{display:grid;grid-template-columns:34px 1fr;gap:13px;align-items:start;font-size:15.5px;color:#51637a;line-height:1.5}
+.num{flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:var(--acc);color:var(--acct);font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+ul.bul{list-style:none;display:flex;flex-direction:column;gap:9px;margin:0 0 8px}
+ul.bul li{position:relative;padding-left:20px;font-size:15.5px;color:#51637a;line-height:1.5}
+ul.bul li::before{content:"";position:absolute;left:4px;top:11px;width:7px;height:7px;border-radius:50%;background:var(--acc)}
+ul.bul ul.bul{margin:6px 0 0}
+.txt{font-size:15.5px;color:#51637a;line-height:1.5;margin:0 0 10px}
+.ui{display:inline-block;background:#f1f6fa;border:1px solid #d3dfe9;border-radius:6px;padding:1px 8px;font-weight:800;color:#12305e;font-size:14.5px;white-space:nowrap;line-height:1.45}
+.path{display:inline-block;background:#f1f6fa;border:1px solid #d3dfe9;border-radius:6px;padding:1px 8px;font-weight:700;color:#12305e;font-size:14px;line-height:1.45}
+.no{display:inline-block;background:#fdf0f0;border:1px solid #f2c9c9;border-radius:6px;padding:1px 8px;font-weight:800;color:#9b2c2c;font-size:14.5px;line-height:1.45}
+.ai{display:inline-flex;flex:0 0 36px;width:36px;height:36px;border-radius:9px;align-items:center;justify-content:center;background:#fff;border:1.5px solid #d3dfe9;vertical-align:middle}
+.ai svg{width:22px;height:22px}
+.ai.card svg{width:28px;height:28px}
+.ai.gold{color:#8a6413;background:#FDF6E4;border-color:#f0dca8}
+.ai.sm{width:26px;height:26px;flex-basis:26px;border-radius:7px;margin:0 2px}
+.ai.sm svg{width:15px;height:15px}
+.ai.sm.card svg{width:20px;height:20px}
+.fig{margin:16px 0 4px;border:1px solid #d3dfe9;border-radius:10px;overflow:hidden;background:#fff}
+.fig a{display:block}
+.fig img{display:block;max-width:100%;max-height:640px;height:auto;margin:0 auto}
+.fig .ph{display:none;padding:22px 18px;background:#f4f8fb;color:#8296ab;font-size:14px;line-height:1.5;text-align:center}
+.fig .ph .pl{display:block;color:#51637a;font-weight:800;font-size:12.5px;letter-spacing:2px;margin-bottom:4px}
+.fig.missing img{display:none}
+.fig.missing .ph{display:block}
+.fig figcaption{font-size:12.5px;color:#51637a;padding:7px 12px;background:#f7fafc;border-top:1px solid #e3ebf3;line-height:1.4}
+.fig figcaption b:first-child{color:#8a6413;letter-spacing:1px}
+.fig figcaption b{color:#12305e}
+.callout{margin-top:18px;background:#FDF6E4;border-left:6px solid #E8A33D;border-radius:0 12px 12px 0;padding:14px 20px}
+.callout .clabel{font-size:13px;font-weight:800;letter-spacing:3px;color:#8a6413;margin-bottom:6px}
+.gk{display:flex;gap:11px;font-size:14.5px;color:#5d5233;padding:4px 0;align-items:flex-start;line-height:1.45}
+.gk .ic{flex:0 0 22px;font-size:15px}
+.boxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:4px 0 14px}
+.boxes.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.box{background:#f4f8fb;border:1px solid #dbe6f0;border-radius:12px;padding:14px 15px;min-width:0}
+.box .bl{font-size:12px;font-weight:800;letter-spacing:3px;color:#194178;margin-bottom:6px}
+.box p,.box li{font-size:14.5px;color:#51637a;line-height:1.45}
+.box ul{margin:0;padding-left:18px}
+.cases{display:flex;flex-direction:column;gap:10px;margin:4px 0 8px}
+.case{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:start;background:#f4f8fb;border:1px solid #dbe6f0;border-radius:12px;padding:13px 15px}
+.case .cw{font-size:12.5px;font-weight:800;letter-spacing:2px;color:#194178;line-height:1.35;padding-top:2px}
+.case .ct{font-size:15px;color:#51637a;line-height:1.5}
+.case.lock{background:#fdf0f0;border-color:#f2c9c9}
+.case.lock .cw{color:#9b2c2c}
+.who{margin-top:10px;background:#f4f8fb;border:1px solid #dbe6f0;border-radius:10px;padding:10px 14px;font-size:14.5px;color:#51637a;line-height:1.5}
+.key{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px}
+.key span{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;border:1px solid #d3dfe9;background:#fff;color:#12305e}
+.key .cut{background:#ffd9ec;border-color:#f3a7cf}.key .abs{background:#ffd7d7;border-color:#f0a1a1}.key .exc{background:#d9ecff;border-color:#9ec5f0}.key .late{background:#fff3c4;border-color:#ebd27a}
+table.codes{width:100%;border-collapse:collapse;margin:6px 0 10px;font-size:14.5px}
+table.codes th{text-align:left;font-size:11.5px;letter-spacing:2.5px;color:#194178;padding:6px 8px;border-bottom:2px solid #dce6ef}
+table.codes td{padding:7px 8px;border-bottom:1px solid #e9eff5;color:#51637a;line-height:1.4;vertical-align:top}
+table.codes td.c{font-weight:800;color:#12305e;white-space:nowrap;width:76px}
+table.codes td i{color:#8296ab}
+table.codes tr.new td.c::after{content:"NEW";font-size:9.5px;font-weight:800;letter-spacing:1px;background:#FDF6E4;color:#8a6413;border:1px solid #f0dca8;border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:middle}
+.locked{background:#f4efe6;border:1px solid #e4d7bf;border-radius:12px;padding:12px 14px;margin:6px 0 12px}
+.locked .bl{font-size:12px;font-weight:800;letter-spacing:3px;color:#6b5a2e;margin-bottom:6px}
+.locked p{font-size:14px;color:#5d5233;line-height:1.45}
+.ask{background:#edf7f1;border:1.5px solid #9fd3b4;border-radius:12px;padding:12px 16px;font-size:15px;color:#2f5a3f;line-height:1.5;margin:8px 0 4px}
+.ask b{color:#1f4d31}
+.selmock{display:inline-block;min-width:260px;background:#fff;border:1.5px solid #d3dfe9;border-radius:8px;margin:12px 0 4px;overflow:hidden;font-size:14px}
+.selmock .hd{display:flex;justify-content:space-between;background:#eef3f8;padding:8px 12px;font-weight:800;color:#12305e;border-bottom:1px solid #d3dfe9}
+.selmock .op{display:flex;justify-content:space-between;gap:12px;padding:7px 12px;color:#51637a;border-bottom:1px solid #eef2f6}
+.selmock .op.hit{background:var(--accsoft);color:#12305e;font-weight:800}
+.selmock .op em{font-style:normal;font-size:10.5px;letter-spacing:2px;color:#8a6413;font-weight:800}
+.selmock .op.dim{color:#b5c2cf}
+.faq{display:flex;flex-direction:column;gap:9px}
+details.q{background:#f7fafc;border:1px solid #dce6ef;border-radius:12px;overflow:hidden}
+details.q[open]{border-color:var(--acc);background:#fff}
+details.q summary{display:flex;gap:12px;align-items:center;padding:13px 16px;cursor:pointer;list-style:none;font-size:15.5px;font-weight:800;color:#12305e;line-height:1.35}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary .qn{flex:0 0 30px;height:30px;border-radius:50%;background:#eaf4fc;color:#194178;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center}
+details.q .ans{padding:0 16px 14px 58px;font-size:15px;color:#51637a;line-height:1.5}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:20px;padding-top:14px;border-top:1px solid #e3ebf3}
+.pager button{border:0;border-radius:999px;padding:10px 18px;font-weight:800;font-size:14px;background:#1F3864;color:#fff;cursor:pointer;font-family:inherit;line-height:1.2;text-align:left}
+.pager button.ghost{background:#fff;color:#194178;border:1.5px solid #b9d2e8}
+.pager button[disabled]{opacity:.3;cursor:default}
+.pager button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+body.narrow .layout{grid-template-columns:1fr;gap:12px}
+body.narrow nav.rail{position:static;flex-direction:row;overflow-x:auto;gap:6px;padding:2px 2px 8px;-webkit-overflow-scrolling:touch}
+body.narrow .rail button{padding:7px 10px 7px 7px;font-size:13px;flex:0 0 auto}
+body.narrow .rail .sep,body.narrow .rail .grp{display:none}
+body.narrow section.step{padding:16px 14px 14px}
+body.narrow .boxes,body.narrow .boxes.two{grid-template-columns:1fr}
+body.narrow .case{grid-template-columns:1fr;gap:4px}
+body.narrow .chips{gap:7px}
+body.narrow .chip{font-size:11.5px;padding:5px 11px}
+body.narrow a.full{margin-left:0}
+body.narrow table.codes td.c{width:auto}
+@media (prefers-reduced-motion:no-preference){section.step.on{animation:fade .2s ease}}
+@keyframes fade{from{opacity:.4;transform:translateY(3px)}to{opacity:1;transform:none}}
+.fig + .fig{margin-top:12px}
+/* WBL: the loud bits (same look as the orange notes on Enter Quarter Grades) */
+.hotbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;background:#FFF1E7;border:2px solid #F97316;border-radius:12px;padding:10px 16px;margin:-8px 0 18px;font-size:14.5px;color:#7c2d12;line-height:1.4}
+.hotbar .dl{font-size:12.5px;font-weight:800;letter-spacing:2.5px;color:#C2410C;white-space:nowrap}
+.hotbar b{color:#7c2d12}
+.hotbar button{all:unset;cursor:pointer;margin-left:auto;font-size:12.5px;font-weight:800;letter-spacing:1px;color:#fff;background:#EA580C;border-radius:999px;padding:6px 14px;white-space:nowrap}
+.hotbar button:hover{background:#C2410C}
+.hotbar button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+body.narrow .hotbar button{margin-left:0}
+.rail button.hot{color:#C2410C;background:#FFF1E7;box-shadow:inset 0 0 0 1.5px #F9B98A}
+.rail button.hot .n{background:#EA580C;color:#fff}
+.rail button.hot:hover{background:#FFE4D1}
+.rail button.hot[aria-current="step"]{background:#EA580C;color:#fff;box-shadow:none}
+.rail button.hot[aria-current="step"] .n{background:#fff;color:#C2410C}
+.rail button.hot.done .n{background:#EA580C;color:#fff}
+section.step.hotstep.on{border-color:#F97316}
+section.step.hotstep .eyebrow{color:#C2410C}
+section.step.hotstep .num{background:#EA580C;color:#fff}
+.hotnote{display:flex;gap:12px;align-items:flex-start;background:#FFF1E7;border-left:6px solid #F97316;border-radius:0 12px 12px 0;padding:12px 16px;margin:0 0 16px;font-size:15px;color:#7c2d12;line-height:1.45}
+.hotnote b{color:#7c2d12}
+.hotnote .ic{flex:0 0 22px;font-size:16px}
+.hotnote button{all:unset;cursor:pointer;font-weight:800;color:#C2410C;text-decoration:underline}
+.hotnote button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.why{margin-top:16px;background:#FFF1E7;border:1.5px solid #F9B98A;border-radius:12px;padding:14px 16px}
+.why .tl{font-size:12.5px;font-weight:800;letter-spacing:2.5px;color:#C2410C;margin-bottom:8px}
+.why ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+.why li{position:relative;padding-left:16px;font-size:14.5px;color:#7c2d12;line-height:1.45}
+.why li:before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:#F97316}
+.why b{color:#7c2d12}
+.terms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:2px 0 14px 47px}
+.terms div{background:#f4f8fb;border:1px solid #dbe6f0;border-radius:10px;padding:9px 12px;font-size:14px;color:#51637a;line-height:1.35}
+.terms div b{display:block;color:#12305e;font-size:14.5px}
+body.narrow .terms{grid-template-columns:1fr;margin-left:0}
+</style></head>
+<body>
+<div class="wrap">
+<div class="top"><div class="kicker">SUMMIT POWERSCHOOL HELP CENTER &middot; ADMIN PORTAL</div><h1>Add a New Section</h1></div>
+<div class="chips"><span class="chip">GUIDANCE COUNSELORS</span><span class="chip">SCHOOL MANAGEMENT &rarr; COURSE SECTIONS</span><span class="chip">CHECK BEFORE YOU SUBMIT</span><a class="full" id="full" href="#" target="_blank" rel="noopener">OPEN FULL SCREEN &nearr;</a></div>
+<div class="hotbar" id="hotbar"><span class="dl">&#128188; ADDING A WBL SECTION?</span><span>Check the <b>WB rows</b> for the periods &mdash; not the plain 1, 2, 3, 4, 6, 7 rows.</span><button data-go="step-5">SHOW ME &rarr;</button></div>
+<div class="layout">
+<nav class="rail" aria-label="Steps"><button data-s="start" data-num="0"><span class="n">?</span><span class="t">Before you start</span></button><div class="sep"></div><button data-s="step-1" data-num="1"><span class="n">1</span><span class="t">Open Course Sections</span></button><button data-s="step-2" data-num="1"><span class="n">2</span><span class="t">Pick the course</span></button><button data-s="step-3" data-num="1"><span class="n">3</span><span class="t">Click New</span></button><button data-s="step-4" data-num="1"><span class="n">4</span><span class="t">Check the periods</span></button><button data-s="step-5" data-num="1" class="hot"><span class="n">5</span><span class="t">WBL? Use the WB rows</span></button><button data-s="step-6" data-num="1"><span class="n">6</span><span class="t">Pick the Term</span></button><button data-s="step-7" data-num="1"><span class="n">7</span><span class="t">Add the teacher</span></button><button data-s="step-8" data-num="1"><span class="n">8</span><span class="t">Section Number</span></button><button data-s="step-9" data-num="1"><span class="n">9</span><span class="t">Submit</span></button><button data-s="step-10" data-num="1"><span class="n">10</span><span class="t">Check it</span></button></nav>
+<main>
+<section class="step" id="start"><span class="eyebrow">BEFORE YOU START</span><h2>Add a class section to PowerSchool</h2><p class="lead">A <b>section</b> is one class of a course: its <b>periods</b>, <b>days</b>, <b>term</b> and <b>teacher</b>. A class needs a section before students can be scheduled into it.</p><div class="boxes"><div class="box"><div class="bl">WHERE</div><p><b>School Management</b> &rarr; <b>Courses and Programs</b> &rarr; <b>Course Sections</b>.</p></div><div class="box"><div class="bl">HAVE READY</div><p>The <b>course</b>, the <b>periods and days</b> it meets, the <b>term</b> and the <b>teacher</b>.</p></div><div class="box"><div class="bl">HOW LONG</div><p>About <b>5 minutes</b> a section.</p></div></div><div class="callout"><div class="clabel">GOOD TO KNOW</div><div class="gk"><span class="ic">&#128190;</span><span><b>Nothing is saved until you click Submit</b> at the very bottom of the page (step 9).</span></div><div class="gk"><span class="ic">&#9999;&#65039;</span><span><b>Made a mistake after Submit?</b> Don't add a second section. Open the first one again and fix it (step 10).</span></div><div class="gk"><span class="ic">&#9993;&#65039;</span><span>No <b>School Management</b> or <b>Course Sections</b> in your menu? Reach out &mdash; contact info is at the bottom of this page.</span></div></div><div class="pager"><button class="ghost" disabled>Back</button><button data-go="step-1">Start: open Course Sections &rarr;</button></div></section>
+
+<section class="step" id="step-1"><span class="eyebrow">STEP 1 OF 10</span><h2>Open Course Sections</h2><ol class="steps"><li><span class="num">1</span><div>Sign in with the <span class="ui">ADMIN PORTAL SIGN-IN</span> button on the Admin Portal page of this site.</div></li><li><span class="num">2</span><div>In the left menu, click <span class="path">School Management</span> &mdash; a menu pops out.</div></li><li><span class="num">3</span><div>Click <span class="path">Courses and Programs</span>, then <span class="path">Course Sections</span>.</div></li></ol><figure class="fig"><a href="as-1.png" target="_blank" rel="noopener"><img src="as-1.png" alt="the left menu with School Management open, Courses and Programs picked, and Course Sections in the next list"></a><div class="ph"><span class="pl">PICTURE 1</span>Screenshot coming: School Management, Courses and Programs, Course Sections.</div><figcaption><b>PICTURE 1</b> &mdash; Left menu: School Management, then Courses and Programs, then Course Sections.</figcaption></figure><div class="pager"><button class="ghost" data-go="start">Back</button><button data-go="step-2">Next: Pick the course &rarr;</button></div></section>
+
+<section class="step" id="step-2"><span class="eyebrow">STEP 2 OF 10</span><h2>Pick the course</h2><ol class="steps"><li><span class="num">1</span><div>The courses are listed down the left side. In the <span class="path">Type to Filter</span> box, type part of the course name.</div></li><li><span class="num">2</span><div>Click the course name (the blue link). Its course number is shown right before it.</div></li></ol><figure class="fig"><a href="as-2.png" target="_blank" rel="noopener"><img src="as-2.png" alt="the Course Sections page with Work typed in the Type to Filter box and the Work Based Learning link under WBL1 boxed"></a><div class="ph"><span class="pl">PICTURE 2</span>Screenshot coming: Type to Filter and the course list.</div><figcaption><b>PICTURE 2</b> &mdash; Course Sections: type in Type to Filter, then click the course name.</figcaption></figure><div class="callout"><div class="clabel">GOOD TO KNOW</div><div class="gk"><span class="ic">&#128188;</span><span><b>Work Based Learning shows up twice.</b> Pick the one marked <b>WBL1</b> &mdash; that is where this year's worksite sections are.</span></div></div><div class="pager"><button class="ghost" data-go="step-1">Back</button><button data-go="step-3">Next: Click New &rarr;</button></div></section>
+
+<section class="step" id="step-3"><span class="eyebrow">STEP 3 OF 10</span><h2>Click New</h2><ol class="steps"><li><span class="num">1</span><div>You see the sections the course already has: <b>Exp</b> (periods and days), <b>Sec #</b>, <b>Term</b> and <b>Teacher</b>.</div></li><li><span class="num">2</span><div>Make sure the section you need isn't already there.</div></li><li><span class="num">3</span><div>Click <span class="path">New</span> at the top right. A blank <b>Edit Section</b> page opens.</div></li></ol><figure class="fig"><a href="as-3.png" target="_blank" rel="noopener"><img src="as-3.png" alt="the section list for a course with the New button at the top right boxed"></a><div class="ph"><span class="pl">PICTURE 3</span>Screenshot coming: the section list with the New button.</div><figcaption><b>PICTURE 3</b> &mdash; The course's section list: click New. (Only a sample section is showing; the real ones are hidden in this picture.)</figcaption></figure><div class="pager"><button class="ghost" data-go="step-2">Back</button><button data-go="step-4">Next: Check the periods &rarr;</button></div></section>
+
+<section class="step" id="step-4"><span class="eyebrow">STEP 4 OF 10</span><h2>Check the periods and days</h2><div class="hotnote"><span class="ic">&#128188;</span><span><b>WBL section?</b> Don't check anything yet. The boxes are different &mdash; <button data-go="step-5">go to step 5</button>.</span></div><ol class="steps"><li><span class="num">1</span><div>Find <b>Schedule</b>. Each <b>row</b> is a period. Each <b>column</b> is a day: <b>M T W H F</b> (H is Thursday), then <b>A</b> for A week or <b>B</b> for B week.</div></li><li><span class="num">2</span><div>Check a box for every period and day the class meets. Check <b>both</b> the A box and the B box, unless the class only meets one of the weeks.</div></li><li><span class="num">3</span><div><b>Meets every day?</b> Click the blue button at the start of the row, like the blue <b>3</b>. It checks the whole row. Click it again to clear the row.</div></li></ol><figure class="fig"><a href="as-4.png" target="_blank" rel="noopener"><img src="as-4.png" alt="the Schedule grid with every box in the period 3 row checked"></a><div class="ph"><span class="pl">PICTURE 4</span>Screenshot coming: the Schedule grid with one row checked.</div><figcaption><b>PICTURE 4</b> &mdash; Schedule: period 3, every day, both weeks. One click on the blue 3 checked the whole row.</figcaption></figure><div class="callout"><div class="clabel">GOOD TO KNOW</div><div class="gk"><span class="ic">&#128269;</span><span><b>Expression stays blank</b> while you check boxes on a new section. That's normal &mdash; you will see it in the Exp column after you click Submit.</span></div></div><div class="pager"><button class="ghost" data-go="step-3">Back</button><button data-go="step-5">Next: WBL? Use the WB rows &rarr;</button></div></section>
+
+<section class="step hotstep" id="step-5"><span class="eyebrow">STEP 5 OF 10 &middot; WORK BASED LEARNING ONLY</span><h2>WBL section? Check the WB rows</h2><p class="lead">Not a WBL section? Skip to step 6.</p><ol class="steps"><li><span class="num">1</span><div>Go to the <b>bottom</b> of the Schedule grid: <b>WB1, WB2, WB3, WB4, WB6, WB7</b>.</div></li><li><span class="num">2</span><div>Use the WB row with the <b>same number as the period</b> the student is at work. Work during periods 2, 3 and 4 = <b>WB2, WB3 and WB4</b>.</div></li><li><span class="num">3</span><div>Check those rows under the work day, in <b>both weeks</b>. Fridays = <b>F/A</b> and <b>F/B</b>.</div></li><li><span class="num">4</span><div>Leave the <span class="no">plain 1, 2, 3, 4, 6, 7 rows</span> blank. Those are for regular classes.</div></li></ol><figure class="fig"><a href="as-5.png" target="_blank" rel="noopener"><img src="as-5.png" alt="the Schedule grid with WB2, WB3 and WB4 checked under F/A and F/B, the WB rows boxed in orange and the plain period rows marked not these"></a><div class="ph"><span class="pl">PICTURE 5</span>Screenshot coming: the Schedule grid with the WB rows checked.</div><figcaption><b>PICTURE 5</b> &mdash; A worksite on Fridays, periods 2 to 4: WB2, WB3 and WB4 checked under F/A and F/B. The plain period rows stay blank.</figcaption></figure><div class="why"><div class="tl">WHY THE WB ROWS</div><ul><li>The WB rows are <b>how PowerSchool knows it is a work block</b>. They put the <b>WBL briefcase alert</b> on the student and show work on the student's schedule for that period.</li><li>The student <b>keeps the regular class</b> in the plain period, with work next to it in the WB row. Check the plain rows instead and there is <b>no alert</b>, and work lands on top of the regular class.</li><li>Skip the row that says only <b>WBL</b> (no number). It isn't one of the work periods on the Standard Day bell schedule.</li></ul></div><div class="pager"><button class="ghost" data-go="step-4">Back</button><button data-go="step-6">Next: Pick the Term &rarr;</button></div></section>
+
+<section class="step" id="step-6"><span class="eyebrow">STEP 6 OF 10</span><h2>Pick the Term</h2><ol class="steps"><li><span class="num">1</span><div><b>Term</b> is right under the Schedule grid. It opens on the term showing at the top right of PowerSchool, like <b>Quarter 2</b> &mdash; so <b>don't skip it</b>.</div></li><li><span class="num">2</span><div>Change it to how long the class runs:</div></li></ol><div class="terms"><div><b>2026-2027</b>All year</div><div><b>Semester 1 / Semester 2</b>Half-year class</div><div><b>Quarter 1, 2, 3 or 4</b>One-quarter class</div></div><ol class="steps" start="3"><li><span class="num">3</span><div><b>WBL worksites:</b> pick <span class="path">2026-2027</span>, like the other worksite sections.</div></li></ol><figure class="fig"><a href="as-6.png" target="_blank" rel="noopener"><img src="as-6.png" alt="the Term list set to 2026-2027 with the Start Date and End Date next to it"></a><div class="ph"><span class="pl">PICTURE 6</span>Screenshot coming: the Term list.</div><figcaption><b>PICTURE 6</b> &mdash; Term set to 2026-2027. The Start Date and End Date next to it change to match.</figcaption></figure><div class="callout"><div class="clabel">GOOD TO KNOW</div><div class="gk"><span class="ic">&#128197;</span><span><b>2026-2027 starts 07/13/2026</b> because the school year includes the summer session. That's normal.</span></div></div><div class="pager"><button class="ghost" data-go="step-5">Back</button><button data-go="step-7">Next: Add the teacher &rarr;</button></div></section>
+
+<section class="step" id="step-7"><span class="eyebrow">STEP 7 OF 10</span><h2>Add the teacher</h2><ol class="steps"><li><span class="num">1</span><div>Next to <b>Teacher - Section Lead</b>, click <span class="path">Add</span>. A new row appears.</div></li><li><span class="num">2</span><div>In <b>Staff</b>, pick the teacher. <b>Role</b> already says <b>Lead Teacher</b>.</div></li><li><span class="num">3</span><div>Leave <b>% Allocation</b>, <b>Start Date</b> and <b>End Date</b> alone. The dates come from the Term.</div></li><li><span class="num">4</span><div><b>A second adult on the class?</b> Use the <span class="path">Add</span> button next to <b>Teachers/Staff - Additional</b> and pick their Role.</div></li></ol><figure class="fig"><a href="as-7.png" target="_blank" rel="noopener"><img src="as-7.png" alt="the Teacher - Section Lead block with the Add button boxed and a teacher picked in the Staff list"></a><div class="ph"><span class="pl">PICTURE 7</span>Screenshot coming: Teacher - Section Lead with the Add button.</div><figcaption><b>PICTURE 7</b> &mdash; Teacher - Section Lead: click Add, then pick the teacher in Staff.</figcaption></figure><div class="callout"><div class="clabel">GOOD TO KNOW</div><div class="gk"><span class="ic">&#9888;&#65039;</span><span>See <b>&ldquo;The section must have at least one Lead Teacher covering all dates of the section.&rdquo;</b>? The Lead Teacher is missing, or the teacher's dates don't match the Term.</span></div></div><div class="pager"><button class="ghost" data-go="step-6">Back</button><button data-go="step-8">Next: Section Number &rarr;</button></div></section>
+
+<section class="step" id="step-8"><span class="eyebrow">STEP 8 OF 10</span><h2>Type the Section Number</h2><ol class="steps"><li><span class="num">1</span><div><b>Section Number*</b> is the one box you must type in. Letters or numbers, up to <b>10 characters</b>.</div></li><li><span class="num">2</span><div>It can't match another section of the same course this year.</div></li><li><span class="num">3</span><div><b>WBL:</b> type the <b>worksite name</b>, shortened to fit &mdash; like the other sections in the Sec # column.</div></li><li><span class="num">4</span><div><b>Room</b> is optional. <b>Maximum Enrollment</b> already says <b>12</b>.</div></li><li><span class="num">5</span><div>Leave everything else on the page the way it is.</div></li></ol><figure class="fig"><a href="as-8.png" target="_blank" rel="noopener"><img src="as-8.png" alt="the Room, Section Number, Grade Level, Current Enrollment and Maximum Enrollment boxes with Section Number filled in"></a><div class="ph"><span class="pl">PICTURE 8</span>Screenshot coming: Room, Section Number and Maximum Enrollment.</div><figcaption><b>PICTURE 8</b> &mdash; Section Number is the only box you have to type in. Maximum Enrollment starts at 12.</figcaption></figure><div class="pager"><button class="ghost" data-go="step-7">Back</button><button data-go="step-9">Next: Submit &rarr;</button></div></section>
+
+<section class="step" id="step-9"><span class="eyebrow">STEP 9 OF 10</span><h2>Scroll down and click Submit</h2><ol class="steps"><li><span class="num">1</span><div>Scroll to the very bottom of the page.</div></li><li><span class="num">2</span><div>Take one more look: the <b>boxes</b> (step 4 or 5), the <b>Term</b> and the <b>teacher</b>.</div></li><li><span class="num">3</span><div>Click <span class="path">Submit</span> at the bottom right.</div></li></ol><figure class="fig"><a href="as-9.png" target="_blank" rel="noopener"><img src="as-9.png" alt="the bottom of the Edit Section page with the Submit button boxed"></a><div class="ph"><span class="pl">PICTURE 9</span>Screenshot coming: the Submit button.</div><figcaption><b>PICTURE 9</b> &mdash; Bottom of the page: click Submit.</figcaption></figure><div class="callout"><div class="clabel">GOOD TO KNOW</div><div class="gk"><span class="ic">&#128190;</span><span><b>Submit is what saves it.</b> Until then, nothing has been added to PowerSchool.</span></div></div><div class="pager"><button class="ghost" data-go="step-8">Back</button><button data-go="step-10">Next: Check it &rarr;</button></div></section>
+
+<section class="step" id="step-10"><span class="eyebrow">STEP 10 OF 10</span><h2>Check your new section</h2><ol class="steps"><li><span class="num">1</span><div>Find your section in the course's list. Don't see the list? Click the course name on the left again.</div></li><li><span class="num">2</span><div>Read the <b>Exp</b> column: the <b>periods</b> first, then the <b>days</b> in ( ).</div></li><li><span class="num">3</span><div><b>WBL:</b> Exp has to <b>start with WB</b>, like <b>WB2-WB4(F/A,F/B)</b>.</div></li><li><span class="num">4</span><div><b>Something wrong?</b> Click the section's <span class="path">Sec #</span> to open it again, fix it and click Submit. Don't add a second section.</div></li></ol><figure class="fig"><a href="as-10.png" target="_blank" rel="noopener"><img src="as-10.png" alt="the section list with the Exp column boxed, showing WB2-WB4(F/A,F/B) for the sample worksite"></a><div class="ph"><span class="pl">PICTURE 10</span>Screenshot coming: the Exp column in the section list.</div><figcaption><b>PICTURE 10</b> &mdash; The Exp column. This sample worksite meets WB2 to WB4 on Fridays, both weeks.</figcaption></figure><div class="callout"><div class="clabel">GOOD TO KNOW</div><div class="gk"><span class="ic">&#9989;</span><span><b>That's it.</b> The section is ready for students &mdash; schedule them into it the way you normally do.</span></div></div><div class="pager"><button class="ghost" data-go="step-9">Back</button><button data-go="start">Start over</button></div></section>
+</main>
+</div>
+</div>
+<script>
+(function(){
+  var ids=Array.prototype.map.call(document.querySelectorAll("section.step"),function(s){return s.id;});
+  var btns=Array.prototype.slice.call(document.querySelectorAll(".rail button"));
+  function show(id,push){
+    if(ids.indexOf(id)<0) id=ids[0];
+    Array.prototype.forEach.call(document.querySelectorAll("section.step"),function(s){s.classList.toggle("on",s.id===id);});
+    var seen=true;
+    btns.forEach(function(b){
+      if(b.dataset.s===id){b.setAttribute("aria-current","step");seen=false;} else {b.removeAttribute("aria-current");}
+      b.classList.toggle("done",seen && b.dataset.num==="1");
+    });
+    if(push){ try{ if(location.hash!=="#"+id) history.replaceState(null,"","#"+id); }catch(e){} window.scrollTo(0,0); }
+    var cur=document.querySelector('.rail button[aria-current="step"]');
+    if(cur&&cur.scrollIntoView&&document.body.classList.contains("narrow")){try{cur.scrollIntoView({inline:"center",block:"nearest"});}catch(e){}}
+  }
+  btns.forEach(function(b){ b.addEventListener("click",function(){show(b.dataset.s,true);}); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-go]"),function(b){ b.addEventListener("click",function(){show(b.dataset.go,true);}); });
+  window.addEventListener("hashchange",function(){ show(location.hash.replace("#",""),false); });
+  show((location.hash||"#"+ids[0]).replace("#",""),false);
+  Array.prototype.forEach.call(document.querySelectorAll(".fig img"),function(img){
+    img.addEventListener("error",function(){img.closest(".fig").classList.add("missing");});
+    if(img.complete && img.naturalWidth===0) img.closest(".fig").classList.add("missing");
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("details.q"),function(d){d.addEventListener("toggle",function(){if(d.open)Array.prototype.forEach.call(document.querySelectorAll("details.q"),function(o){if(o!==d)o.open=false;});});});
+  var inFrame=false; try{inFrame=window.self!==window.top;}catch(e){inFrame=true;}
+  if(inFrame){ document.getElementById("full").href=location.href.split("#")[0]; }
+  else { document.body.classList.add("standalone"); document.getElementById("full").style.display="none"; }
+  var BASE=974,BP=700;
+  function apply(){var w=window.innerWidth;if(w<BP){document.body.classList.add("narrow");document.body.style.zoom="";}else{document.body.classList.remove("narrow");document.body.style.zoom=String(w/BASE);}}
+  apply();window.addEventListener("resize",apply);
+})();
+</script>
+</body></html>
